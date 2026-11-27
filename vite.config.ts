@@ -24,6 +24,12 @@ export default defineConfig({
       "@fw-widgets": here("./framework/nexusui/widgets"),
       "@app": app ?? here("./framework/ui/no-app"),
     },
+    // An out-of-tree app's widgets/*/ui.tsx resolves bare imports (react,
+    // react/jsx-runtime -- injected by @vitejs/plugin-react) starting from
+    // its own directory, which has no node_modules of its own. Dedupe
+    // forces resolution through this project's root instead, so apps
+    // living outside this repo build the same as apps/<name> does.
+    dedupe: ["react", "react-dom"],
   },
   build: {
     outDir: app ? path.join(app, "ui_dist") : here("./framework/nexusui/ui_dist"),
