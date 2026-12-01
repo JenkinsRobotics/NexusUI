@@ -7,6 +7,8 @@
 //     sections: [{ id: 'pages', title: 'Pages', items: [{ id: 'home', label: 'Studio', icon: 'home' }] }],
 //     current: 'home', onSelect: id => show(id), settings: { id: 'settings', label: 'Settings', icon: 'settings' },
 //     profile: { name: 'Nori', detail: 'Ready', connection: 'connected' }, status: { name: 'Jaeger Avatar', connection: 'local' } });
+//   header: { title?, onNew?, newLabel?, right?: { open, onToggle, label? } } adds the strip across the top: the sidebar
+//   toggle, a + and a toggle for the app's right-hand panel (shell.setRight(open) keeps it in step).
 //   A section is a category: { id, title, icon, items, bottom? }. `icon` is its button in the collapsed rail (its first
 //   item's icon when not given); `bottom: true` keeps it at the foot of the sidebar (settings).
 //   shell.main          // the app's existing content was moved in here, unchanged
@@ -77,10 +79,22 @@ export function mountAppShell(root, cfg) {
   const profile = h('div', 'nx-profile'); foot.append(profile);
   side.append(brand, body, foot);
 
+  // The header: a strip across the top of the window with the sidebar's own toggle on the left and, on the right,
+  // what the app gives it: a + for "new", and a toggle for a panel on the right of the page.
+  const head = cfg.header ? h('header', 'nx-header') : null;
+  let rightBtn = null;
+  if (head) {
+    const tool = (name, label, onClick, more = {}) => { const b = h('button', 'nx-head-btn', { type: 'button', title: label, 'aria-label': label, ...more }); b.append(icon(name)); b.addEventListener('click', onClick); return b; };
+    const title = h('span', 'nx-head-title'); title.textContent = cfg.header.title ?? '';
+    head.append(tool('sidebar-left', 'Show or hide the sidebar', () => brand.click()), title);
+    if (cfg.header.onNew) head.append(tool('plus', cfg.header.newLabel ?? 'New', cfg.header.onNew));
+    if (cfg.header.right) { rightBtn = tool('sidebar-right', cfg.header.right.label ?? 'Show or hide the side panel', () => cfg.header.right.onToggle(), { 'aria-pressed': String(!!cfg.header.right.open) }); head.append(rightBtn); }
+  }
+
   const main = h('main', 'nx-main');
   while (root.firstChild) main.append(root.firstChild);   // the app's content, unchanged
   const status = h('footer', 'nx-status', { role: 'status' });
-  app.append(side, main, status);
+  app.append(...(head ? [head] : []), side, main, status);
   root.append(app);
 
   const shell = {
@@ -90,6 +104,7 @@ export function mountAppShell(root, cfg) {
       rows.get(id)?.setAttribute('aria-current', 'page');
       for (const [section, cat] of cats) cat.toggleAttribute('data-current', home.get(id) === section);   // the rail shows which category the page is in
     },
+    setRight(open) { rightBtn?.setAttribute('aria-pressed', String(!!open)); },   // the header's right-panel toggle, as the app's panel now is
     setBadge(id, value) { const el = rows.get(id); if (!el) return; let b = el.querySelector('.nx-badge'); if (value === undefined || value === null || value === '') { b?.remove(); return; } if (!b) { b = h('span', 'nx-badge'); el.append(b); } b.textContent = value; },
     setProfile(p) {
       if (!p) { profile.replaceChildren(); return; }

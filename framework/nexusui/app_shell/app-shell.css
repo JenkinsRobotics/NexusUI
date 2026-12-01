@@ -21,6 +21,24 @@
 .nx-main { grid-column: 2; grid-row: 1; min-width: 0; min-height: 0; overflow: auto; position: relative; margin: var(--nx-gap, 8px) var(--nx-gap, 8px) 0 0;
   background: var(--nx-surface, var(--aether-color-bg-app)); border: 1px solid var(--aether-color-border-subtle, var(--aether-color-border)); border-radius: var(--nx-radius-surface, 12px); }
 
+/* The header: a strip across the top of the window. The sidebar's toggle on the left, the app's + and right-panel
+ * toggle on the right. In a window with no title bar of its own it is where the window is dragged from. */
+.nx-app:has(> .nx-header) { grid-template-rows: auto minmax(0, 1fr) auto; }
+.nx-app:has(> .nx-header) > :is(.nx-sidebar, .nx-main) { grid-row: 2; }
+.nx-app:has(> .nx-header) > .nx-main { margin-top: 0; }
+.nx-app:has(> .nx-header) > .nx-sidebar { padding-top: 2px; }
+.nx-app:has(> .nx-header) > .nx-status { grid-row: 3; }
+.nx-app:has(> .nx-header) { --nx-fly-top: 40px; }
+.nx-header { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; gap: 2px; box-sizing: border-box; height: 40px; padding: 0 var(--nx-gap, 8px);
+  color: var(--aether-color-text-dim); -webkit-app-region: drag; }
+.nx-head-title { flex: 1; min-width: 0; padding: 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 13px var(--aether-font-family); }
+.nx-head-btn { display: grid; place-items: center; width: 30px; height: 30px; flex: none; padding: 0; border: 0; border-radius: 8px; background: transparent;
+  color: var(--aether-color-text-dim); cursor: pointer; -webkit-app-region: no-drag; }
+.nx-head-btn .nx-icon, .nx-head-btn .nx-icon svg { width: 18px; height: 18px; }
+.nx-head-btn:hover { background: var(--aether-color-bg-hover); color: var(--aether-color-text); }
+.nx-head-btn[aria-pressed="true"] { color: var(--aether-color-text); }
+.nx-head-btn:focus-visible { outline: 2px solid var(--aether-color-border-focus, var(--aether-color-accent)); outline-offset: -2px; }
+
 /* The sidebar (Aether's "captioned" reference: compact captions, solid accent selection, brand toggles the rail). */
 .nx-sidebar { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; width: var(--nx-sidebar, 248px); min-height: 0;
   padding: 10px 10px 8px; background: transparent;
@@ -102,7 +120,7 @@
  * and so does tabbing to the button; the page underneath does not move. It stays while the pointer is on the button
  * or the panel, and for a moment after, so the trip from one to the other does not close it. */
 .nx-collapsed .nx-fly { display: flex; flex-direction: column; gap: 2px; position: absolute; z-index: 40; box-sizing: border-box;
-  left: calc(var(--nx-rail, 52px) + 4px); top: var(--nx-gap, 8px); bottom: calc(24px + var(--nx-gap, 8px)); width: var(--nx-float-width, 288px); padding: 12px 10px; overflow-y: auto;
+  left: calc(var(--nx-rail, 52px) + 4px); top: var(--nx-fly-top, var(--nx-gap, 8px)); bottom: calc(24px + var(--nx-gap, 8px)); width: var(--nx-float-width, 288px); padding: 12px 10px; overflow-y: auto;
   background: var(--nx-float, var(--aether-color-bg-panel)); border: 1px solid var(--aether-color-border); border-radius: var(--nx-radius-float, 14px);
   box-shadow: var(--nx-shadow-float, 0 18px 48px rgba(0, 0, 0, .5)); --nx-row: 34px;
   visibility: hidden; opacity: 0; transform: translateX(-4px); transition: opacity .12s ease, transform .12s ease, visibility 0s linear .22s; }

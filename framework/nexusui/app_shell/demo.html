@@ -22,6 +22,7 @@
 <script type="module">
 import { mountAppShell } from './app-shell.js';
 const item = (id, label, icon) => ({ id, label, icon });
+let right = false;
 const shell = mountAppShell(document.querySelector('#app'), { id: 'nexus-demo', brand: { name: 'Jaeger', suffix: 'Agent' },
   sections: [
     { id: 'conversation', title: 'Conversation', icon: 'comment', items: [item('chat', 'Conversation', 'comment'), item('tasks', 'Tasks and helpers', 'tasks'), item('history', 'History', 'history')] },
@@ -31,6 +32,7 @@ const shell = mountAppShell(document.querySelector('#app'), { id: 'nexus-demo', 
     { id: 'robot', title: 'Robot', icon: 'hardware', items: [item('robot', 'This robot', 'hardware'), item('system', 'System', 'gauge')] },
     { id: 'settings', title: 'Settings', icon: 'settings', bottom: true, items: [item('appearance', 'Appearance', 'sparkles'), item('display', 'Display settings', 'display'), item('settings', 'Settings', 'settings')] }],
   current: new URLSearchParams(location.search).get('at') ?? 'robot', onSelect: id => shell.setCurrent(id),
+  header: { title: 'This robot', onNew: () => shell.setCurrent('chat'), newLabel: 'New chat', right: { open: false, onToggle: () => { right = !right; shell.setRight(right); } } },
   profile: { name: 'Jaeger', detail: 'gemma-4-E4B-it-Q4_K_M', connection: 'connected' },
   status: { name: 'Jaeger Agent', connection: 'connected', message: 'ready · llama_cpp', company: 'Jenkins Robotics' } });
 if (new URLSearchParams(location.search).get('rail') === '1') document.querySelector('.nx-sidebar').classList.add('nx-collapsed');

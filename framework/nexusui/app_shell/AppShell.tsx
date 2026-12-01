@@ -19,6 +19,8 @@ export type ShellItem = { id: string; label: string; icon: string | ReactNode; b
 export type ShellSection = { id: string; title?: string; icon?: string | ReactNode; bottom?: boolean; items: ShellItem[] };
 export type Brand = { name: string; suffix?: string; mark?: string | ReactNode };
 export type Profile = { name: string; detail?: string; avatar?: string | ReactNode; connection?: Connection };
+/** The strip across the top: the sidebar's toggle on the left; on the right a + ("new") and a toggle for the app's right-hand panel. */
+export type Header = { title?: ReactNode; onNew?: () => void; newLabel?: string; right?: { open: boolean; onToggle: () => void; label?: string } };
 export type Status = { name: string; connection?: Connection; message?: string; company?: string };
 
 const remembered = (key: string, fallback: boolean) => { try { const v = localStorage.getItem(key); return v ? v === '1' : fallback; } catch { return fallback; } };
@@ -59,7 +61,7 @@ function Section({ id, section, current, onSelect }: { id: string; section: Shel
   );
 }
 
-export function AppShell({ id, brand, sections, current, onSelect, tools, settings, apps, profile, status, children }: {
+export function AppShell({ id, brand, sections, current, onSelect, tools, settings, apps, profile, status, header, children }: {
   /** Stable key: the rail and each section's open state are remembered per app on this device. */
   id: string;
   brand: Brand;
@@ -72,6 +74,7 @@ export function AppShell({ id, brand, sections, current, onSelect, tools, settin
   apps?: ShellItem;
   profile?: Profile;
   status?: Status;
+  header?: Header;
   children: ReactNode;
 }) {
   const [rail, setRail] = useState(() => remembered(`nx-shell-${id}-rail`, false));
@@ -80,6 +83,13 @@ export function AppShell({ id, brand, sections, current, onSelect, tools, settin
   const avatar = typeof profile?.avatar === 'string' ? <img src={profile.avatar} alt="" /> : profile?.avatar ?? profile?.name.slice(0, 1);
   return (
     <div className="nx-app">
+      {header ? <header className="nx-header">
+        <button type="button" className="nx-head-btn" title="Show or hide the sidebar" aria-label="Show or hide the sidebar" aria-pressed={!rail} onClick={toggle}><Icon name="sidebar-left" /></button>
+        <span className="nx-head-title">{header.title}</span>
+        {header.onNew ? <button type="button" className="nx-head-btn" title={header.newLabel ?? 'New'} aria-label={header.newLabel ?? 'New'} onClick={header.onNew}><Icon name="plus" /></button> : null}
+        {header.right ? <button type="button" className="nx-head-btn" title={header.right.label ?? 'Show or hide the side panel'} aria-label={header.right.label ?? 'Show or hide the side panel'}
+          aria-pressed={header.right.open} onClick={header.right.onToggle}><Icon name="sidebar-right" /></button> : null}
+      </header> : null}
       <aside className={`nx-sidebar${rail ? ' nx-collapsed' : ''}`} aria-label={`${brand.name}${brand.suffix ? ` ${brand.suffix}` : ''} sidebar`}>
         <button type="button" className="nx-brand" aria-expanded={!rail} title={rail ? 'Expand sidebar' : 'Collapse sidebar'} onClick={toggle}>
           {mark ? <span className="nx-mark" aria-hidden="true">{mark}</span> : null}
