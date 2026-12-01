@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NexusUI app shell</title>
+<!-- A page to look at the shell on: the three states of the sidebar, with sample navigation. Open it from disk. -->
+<link rel="stylesheet" href="nexus-theme.css"><link rel="stylesheet" href="app-shell.css">
+<style>
+  html, body, #app { height: 100%; margin: 0; }
+  .page { padding: 26px 30px; display: grid; gap: 16px; align-content: start; }
+  .page h1 { margin: 0; font-size: 22px; font-weight: 600; } .page p { margin: 0; color: var(--aether-color-text-dim); max-width: 60ch; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .card { padding: 16px; background: var(--aether-color-bg-panel); border: 1px solid var(--aether-color-border-subtle); border-radius: var(--aether-radius-panel); }
+  .card small { color: var(--aether-color-text-dim); letter-spacing: .04em; text-transform: uppercase; font-size: 10px; } .card b { display: block; margin-top: 8px; font-size: 24px; font-weight: 500; }
+  .row { display: flex; gap: 8px; }
+  button.plain, button.primary { height: 34px; padding: 0 14px; font: 13px var(--aether-font-family); border-radius: var(--aether-radius-button); border: 1px solid var(--aether-color-border-control); background: var(--aether-color-bg-control); color: var(--aether-color-text); cursor: pointer; }
+  button.primary { background: var(--aether-color-text); color: #111; border-color: transparent; font-weight: 500; }
+</style></head><body>
+<div id="app"><div class="page">
+  <h1>This robot</h1><p>Sample content, to see the shell around a page. Collapse the sidebar with the brand at its top; point at the rail to open it over the page.</p>
+  <div class="cards"><div class="card"><small>Processor</small><b>57.4%</b></div><div class="card"><small>Memory</small><b>72.1%</b></div><div class="card"><small>Storage</small><b>2994 GB</b></div></div>
+  <div class="row"><button class="primary">Start agent</button><button class="plain">Stop agent work</button></div>
+</div></div>
+<script type="module">
+import { mountAppShell } from './app-shell.js';
+const item = (id, label, icon) => ({ id, label, icon });
+const shell = mountAppShell(document.querySelector('#app'), { id: 'nexus-demo', brand: { name: 'Jaeger', suffix: 'Agent' },
+  sections: [
+    { id: 'conversation', title: 'Conversation', icon: 'comment', items: [item('chat', 'Conversation', 'comment'), item('tasks', 'Tasks and helpers', 'tasks'), item('history', 'History', 'history')] },
+    { id: 'avatar', title: 'Avatar', icon: 'character', items: [item('library', 'Avatar library', 'library'), item('outputs', 'Outputs', 'display'), item('assets', 'Assets', 'folder'),
+      item('editors', 'Editors', 'tools'), item('perform', 'Perform', 'play'), item('voice', 'Voice', 'mic')] },
+    { id: 'agent', title: 'Agent', icon: 'brain', items: [item('models', 'Models', 'brain'), item('memory', 'Memory', 'history'), item('agenttools', 'Tools', 'tools'), item('skills', 'Skills', 'sparkles')] },
+    { id: 'robot', title: 'Robot', icon: 'hardware', items: [item('robot', 'This robot', 'hardware'), item('system', 'System', 'gauge')] },
+    { id: 'settings', title: 'Settings', icon: 'settings', bottom: true, items: [item('appearance', 'Appearance', 'sparkles'), item('display', 'Display settings', 'display'), item('settings', 'Settings', 'settings')] }],
+  current: new URLSearchParams(location.search).get('at') ?? 'robot', onSelect: id => shell.setCurrent(id),
+  profile: { name: 'Jaeger', detail: 'gemma-4-E4B-it-Q4_K_M', connection: 'connected' },
+  status: { name: 'Jaeger Agent', connection: 'connected', message: 'ready · llama_cpp', company: 'Jenkins Robotics' } });
+if (new URLSearchParams(location.search).get('rail') === '1') document.querySelector('.nx-sidebar').classList.add('nx-collapsed');
+</script></body></html>

@@ -35,3 +35,15 @@ Both versions remember the rail and each section's open state per app on the dev
 
 Apps using it: Jaeger AI's NexusUI app (`jaeger_ai/interfaces/nexus`), Jaeger Agent's UI (`ui/`), Jaeger Avatar
 (`app/web`).
+
+## The look and the rail (December 2026)
+
+- `nexus-theme.css` is NexusUI's look: neutral dark greys, rounder shapes, one quiet accent, and the shell's own
+  sizes (`--nx-*`). Load it after the Aether tokens; it gives the same `--aether-*` names new values, so an app's
+  existing rules take the look without being edited. Copy it with the shell.
+- The page is one rounded surface set into the window. Selection is a grey fill, not the accent.
+- A section is a category: `{ id, title, icon, items, bottom? }`. Open, the sidebar lists each category's pages under
+  its title, with icons and text. Collapsed (the brand toggles it), the sidebar is a 52px rail with one square button
+  per category; pointing at a button, or tabbing to it, opens that category's pages as a panel floating beside the
+  rail over the page, which does not move. `bottom: true` keeps a category at the foot of the sidebar (settings).
+- `demo.html` shows the shell with sample categories. Serve this folder and open it (`?rail=1` starts collapsed).

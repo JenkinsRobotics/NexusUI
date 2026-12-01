@@ -15,7 +15,8 @@ import './app-shell.css';
 
 export type Connection = 'connected' | 'offline' | 'local' | 'waiting';
 export type ShellItem = { id: string; label: string; icon: string | ReactNode; badge?: number | string; href?: string; disabled?: boolean; pressed?: boolean; onSelect?: () => void };
-export type ShellSection = { id: string; title?: string; items: ShellItem[] };
+/** A category. `icon` is its button in the collapsed rail (its first item's icon when not given); `bottom` keeps it at the foot (settings). */
+export type ShellSection = { id: string; title?: string; icon?: string | ReactNode; bottom?: boolean; items: ShellItem[] };
 export type Brand = { name: string; suffix?: string; mark?: string | ReactNode };
 export type Profile = { name: string; detail?: string; avatar?: string | ReactNode; connection?: Connection };
 export type Status = { name: string; connection?: Connection; message?: string; company?: string };
@@ -41,11 +42,19 @@ function Section({ id, section, current, onSelect }: { id: string; section: Shel
   const key = `nx-shell-${id}-${section.id}`;
   const [open, setOpen] = useState(() => remembered(key, true));
   const toggle = () => { setOpen(!open); remember(key, !open); };
+  // Collapsed to the rail the category is one icon; pointing at it opens .nx-fly, its own pages, floating beside the rail (app-shell.css).
+  const here = section.items.some(it => it.id === current);
+  const enter = () => { const at = section.items.find(it => it.id === current) ?? section.items[0]; if (at) { at.onSelect ? at.onSelect() : onSelect?.(at.id); } };
   return (
     <nav className="nx-section" aria-label={section.title ?? 'Navigation'}>
-      {section.title ? <button type="button" className="nx-caption" aria-expanded={open} aria-label={`${open ? 'Hide' : 'Show'} ${section.title}`} onClick={toggle}>
-        <span>{section.title}</span><Icon name={open ? 'chevron-down' : 'chevron-right'} /></button> : null}
-      <div className="nx-section-items" hidden={!open}>{section.items.map(it => <Row key={it.id} item={it} current={it.id === current} onSelect={onSelect} />)}</div>
+      <button type="button" className="nx-cat" title={section.title ?? ''} aria-label={section.title ?? 'Navigation'} aria-haspopup="true" data-current={here ? '' : undefined} onClick={enter}>
+        <Icon name={section.icon ?? section.items[0]?.icon} /></button>
+      <div className="nx-fly">
+        {section.title ? <div className="nx-fly-title">{section.title}</div> : null}
+        {section.title ? <button type="button" className="nx-caption" aria-expanded={open} aria-label={`${open ? 'Hide' : 'Show'} ${section.title}`} onClick={toggle}>
+          <span>{section.title}</span><Icon name={open ? 'chevron-down' : 'chevron-right'} /></button> : null}
+        <div className="nx-section-items" hidden={!open}>{section.items.map(it => <Row key={it.id} item={it} current={it.id === current} onSelect={onSelect} />)}</div>
+      </div>
     </nav>
   );
 }
@@ -77,9 +86,10 @@ export function AppShell({ id, brand, sections, current, onSelect, tools, settin
           <span className="nx-wordmark"><b>{brand.name}</b>{brand.suffix ? <i>{brand.suffix}</i> : null}</span>
         </button>
         <div className="nx-sidebar-body">
-          <div className="nx-sections">{sections.map(s => <Section key={s.id} id={id} section={s} current={current} onSelect={onSelect} />)}</div>
+          <div className="nx-sections">{sections.filter(s => !s.bottom).map(s => <Section key={s.id} id={id} section={s} current={current} onSelect={onSelect} />)}</div>
         </div>
         <div className="nx-sidebar-footer">
+          {sections.some(s => s.bottom) ? <div className="nx-sections nx-sections-lower">{sections.filter(s => s.bottom).map(s => <Section key={s.id} id={id} section={s} current={current} onSelect={onSelect} />)}</div> : null}
           {tools?.length ? <div className="nx-tools">{tools.map(t => <Row key={t.id} item={t} current={t.id === current} onSelect={onSelect} />)}</div> : null}
           {settings || apps ? <div className="nx-settings">
             {settings ? <Row item={settings} current={settings.id === current} onSelect={onSelect} /> : null}
