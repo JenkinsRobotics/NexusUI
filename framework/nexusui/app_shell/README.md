@@ -4,18 +4,17 @@ The standard app container and navigation bar for NexusUI desktop apps (a Python
 window). It recreates Aether UI's navigation as Aether Studio shows it (`ApplicationSidebar`, variant `captioned`),
 the sidebar home frame, and the status bar. The source is November 27, 2026 Aether-UI.
 
-The frame has no header:
+The frame, as Codex lays its window out:
 
-- **Sidebar, full height.** From top to bottom:
-  - The brand: a mark plus a wordmark, e.g. "Jaeger" in ink and "AI" in Aether Studio's accent gradient. Clicking it
-    collapses the sidebar to an icon rail.
-  - Captioned, collapsible sections, with a solid-accent current row.
-  - Footer tools (Aether Studio: Administration, Sign out).
-  - Settings and Apps.
-  - A profile card.
-- **Main area:** the app's own pages, unchanged.
-- **Status bar** across the bottom: connection and product on the left, a message in the middle, the company on the
-  right.
+- **Rail, full height.** The brand at the top (pressing it shows or hides the section names), one button per section,
+  single tools and the bottom sections (settings) at the foot, then the profile. The rail never collapses.
+- **Header** across the top: on the left the button that docks the section's panel or lets it float, the title, then
+  a + and a toggle for the app's own right-hand panel.
+- **Panel.** A section's pages, and whatever else the section gives (`panel`, e.g. the saved chats). Docked, it has
+  its own column beside the rail. Floating, it opens over the page when a section button is pointed at or pressed,
+  and the page keeps the room. Under 760px it always floats.
+- **Main area:** the app's own pages, one rounded surface.
+- **Status bar** across the bottom.
 
 It changes only the container and the navigation bar. What a page shows stays the app's.
 
@@ -31,7 +30,7 @@ the Aether tokens (`--aether-color-*`, `--aether-font-family`) that the Jaeger a
 | `app-shell.js` | Plain-JS apps: `mountAppShell(root, config)` moves `root`'s content into the shell's main area and returns setters |
 | `icons.js` | Aether's icons (copied SVG markup) by name |
 
-Both versions remember the rail and each section's open state per app on the device (`localStorage`).
+Both versions remember the rail's width and whether the panel is docked per app on the device (`localStorage`).
 
 Apps using it: Jaeger AI's NexusUI app (`jaeger_ai/interfaces/nexus`), Jaeger Agent's UI (`ui/`), Jaeger Avatar
 (`app/web`).
@@ -42,8 +41,6 @@ Apps using it: Jaeger AI's NexusUI app (`jaeger_ai/interfaces/nexus`), Jaeger Ag
   sizes (`--nx-*`). Load it after the Aether tokens; it gives the same `--aether-*` names new values, so an app's
   existing rules take the look without being edited. Copy it with the shell.
 - The page is one rounded surface set into the window. Selection is a grey fill, not the accent.
-- A section is a category: `{ id, title, icon, items, bottom? }`. Open, the sidebar lists each category's pages under
-  its title, with icons and text. Collapsed (the brand toggles it), the sidebar is a 52px rail with one square button
-  per category; pointing at a button, or tabbing to it, opens that category's pages as a panel floating beside the
-  rail over the page, which does not move. `bottom: true` keeps a category at the foot of the sidebar (settings).
-- `demo.html` shows the shell with sample categories. Serve this folder and open it (`?rail=1` starts collapsed).
+- A section: `{ id, title, icon, items, bottom?, panel? }`. An item with `hidden: true` is a page of the section
+  that the panel does not list, because pressing the section opens it.
+- `demo.html` shows the shell with sample sections. Serve this folder and open it (`?dock=0` starts floating).
