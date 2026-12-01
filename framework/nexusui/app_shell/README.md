@@ -17,6 +17,8 @@ The frame, as Codex lays its window out:
   `menus` are buttons at the rail's foot that open a small menu beside it (connection, the robot's avatar).
 - **Under the title bar.** With `nx-inset` on `<html>` (a macOS window whose page draws under its title bar) the
   header sits beside the window's buttons and drags the window (`pywebview-drag-region`).
+- **Bottom tray.** `tray` (React) or `shell.tray` (plain JS) is a pane under the page, shown by the header's
+  bottom toggle (`header.bottom`). The header's three toggles sit together on the right.
 - **Main area:** the app's own pages, one rounded surface.
 - **Status bar** across the bottom.
 

@@ -51,7 +51,7 @@ export function mountAppShell(root, cfg) {
   };
   const cat = (label, name, text) => { const b = h('button', 'nx-cat', { type: 'button', title: text, 'aria-label': label }), t = h('span', 'nx-label'); t.textContent = text; b.append(icon(name), t); return b; };
 
-  const app = h('div', 'nx-app'), tray = h('aside', 'nx-sidebar nx-tray', { 'aria-label': `${cfg.brand.name}${cfg.brand.suffix ? ` ${cfg.brand.suffix}` : ''} sections` });
+  const app = h('div', 'nx-app'), rail = h('aside', 'nx-sidebar nx-tray', { 'aria-label': `${cfg.brand.name}${cfg.brand.suffix ? ` ${cfg.brand.suffix}` : ''} sections` });
   const brand = h('button', 'nx-brand', { type: 'button' });
   if (cfg.brand.mark) { const m = h('span', 'nx-mark', { 'aria-hidden': 'true' }); if (typeof cfg.brand.mark === 'string') m.append(Object.assign(h('img', '', { alt: '' }), { src: cfg.brand.mark })); else m.append(cfg.brand.mark); brand.append(m); }
   const word = h('span', 'nx-wordmark'), name = h('b'); name.textContent = cfg.brand.name; word.append(name);
@@ -89,18 +89,21 @@ export function mountAppShell(root, cfg) {
   }
   document.addEventListener('pointerdown', e => { if (menu && !e.target.closest?.('.nx-pop, .nx-menus')) setMenu(null); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu) setMenu(null); });
-  tray.append(brand, upper, h('span', 'nx-tray-space'), tools, lower, ...(foot.childElementCount ? [foot] : []), profile);
+  rail.append(brand, upper, h('span', 'nx-tray-space'), tools, lower, ...(foot.childElementCount ? [foot] : []), profile);
 
   let shellTitle = null;
   const head = cfg.header ? h('header', 'nx-header pywebview-drag-region') : null;
-  let dockBtn = null, rightBtn = null;
+  let dockBtn = null, rightBtn = null, bottomBtn = null;
+  const tray = h('section', 'nx-bottom', { 'aria-label': 'Bottom tray' });   // the bottom tray: the app fills shell.tray and shows it with shell.setBottom
   if (head) {
     const tool = (name, label, onClick) => { const b = h('button', 'nx-head-btn', { type: 'button', title: label, 'aria-label': label }); b.append(icon(name)); b.addEventListener('click', onClick); return b; };
     const title = h('span', 'nx-head-title'); title.textContent = cfg.header.title ?? '';
     dockBtn = tool('sidebar-left', '', () => { state.dockWanted = !state.dockWanted; remember(`nx-shell-${cfg.id}-dock`, state.dockWanted); if (state.dockWanted && state.peek) state.active = state.peek; close(); });
-    head.append(dockBtn, title);
+    head.append(title);
     if (cfg.header.onNew) head.append(tool('plus', cfg.header.newLabel ?? 'New', cfg.header.onNew));
-    if (cfg.header.right) { rightBtn = tool('sidebar-right', cfg.header.right.label ?? 'Show or hide the side panel', () => cfg.header.right.onToggle()); rightBtn.setAttribute('aria-pressed', String(!!cfg.header.right.open)); head.append(rightBtn); }
+    const group = h('span', 'nx-head-group'); group.append(dockBtn); head.append(group);
+    if (cfg.header.bottom) { bottomBtn = tool('panel-bottom', cfg.header.bottom.label ?? 'Show or hide the bottom panel', () => cfg.header.bottom.onToggle()); group.append(bottomBtn); }
+    if (cfg.header.right) { rightBtn = tool('sidebar-right', cfg.header.right.label ?? 'Show or hide the side panel', () => cfg.header.right.onToggle()); rightBtn.setAttribute('aria-pressed', String(!!cfg.header.right.open)); group.append(rightBtn); }
     shellTitle = title;
   }
 
@@ -113,14 +116,14 @@ export function mountAppShell(root, cfg) {
   while (root.firstChild) main.append(root.firstChild);   // the app's content, unchanged
   const status = h('footer', 'nx-status', { role: 'status' });
   pop.hidden = true;
-  app.append(tray, ...(head ? [head] : []), panel, pop, main, status);
+  app.append(rail, ...(head ? [head] : []), panel, pop, main, tray, status);
   root.append(app);
 
   let drawn;                                               // the panel is rebuilt only when what it shows changes
   function render(force) {
     const dock = docked(), shown = dock ? state.active : state.peek, home = sectionOf(state.current);
     app.className = `nx-app${state.wide ? ' nx-wide' : ''}${dock ? ' nx-docked' : ''}${head ? ' nx-has-header' : ''}`;
-    tray.classList.toggle('nx-collapsed', !state.wide);
+    rail.classList.toggle('nx-collapsed', !state.wide);
     brand.setAttribute('aria-expanded', String(state.wide)); brand.title = state.wide ? 'Show icons only' : 'Show section names';
     for (const [id, b] of cats) { b.setAttribute('aria-expanded', String(shown === id)); b.toggleAttribute('data-current', home === id); }
     for (const [id, b] of singles) id === state.current ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
@@ -151,7 +154,8 @@ export function mountAppShell(root, cfg) {
   }
 
   const shell = {
-    main, tools, sidebar: tray,
+    main, tools, sidebar: rail, tray,
+    setBottom(open) { tray.hidden = !open; bottomBtn?.setAttribute('aria-pressed', String(!!open)); },
     setCurrent(id) { state.current = id; state.active = sectionOf(id); render(); },
     setTitle(text) { if (shellTitle) shellTitle.textContent = text; },
     setRight(open) { rightBtn?.setAttribute('aria-pressed', String(!!open)); },   // the header's right-panel toggle, as the app's panel now is
@@ -172,6 +176,7 @@ export function mountAppShell(root, cfg) {
     },
   };
   render();
+  shell.setBottom(!!cfg.header?.bottom?.open);
   shell.setProfile(cfg.profile);
   shell.setStatus(cfg.status ?? { name: `${cfg.brand.name} ${cfg.brand.suffix ?? ''}`.trim() });
   return shell;
