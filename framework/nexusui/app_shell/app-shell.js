@@ -12,7 +12,7 @@
 //   header: { title?, onNew?, newLabel?, right?: { open, onToggle, label? } } is the strip across the top: the dock
 //   button, a + and a toggle for the app's right-hand panel (shell.setRight(open) keeps it in step).
 //   A section: { id, title, icon, items, bottom?, panel? }. `bottom: true` keeps it at the foot of the rail (settings);
-//   an item with `hidden: true` is a page the panel does not list; `panel(close, floating)` returns a Node shown under
+//   an item with `hidden: true` is a page the panel does not list; items sharing a `group` sit under a caption that folds; `panel(close, floating)` returns a Node shown under
 //   the rows; `divider: true` draws a line above its button. cfg.menus: [{ id, label, icon, dot?, content(close) -> Node }]
 //   are buttons at the foot of the rail, each opening a small menu beside it (connection, the robot's avatar).
 //   cfg.defaultDocked (true) and cfg.categoryClick ('navigate' | 'panel') are as in AppShell.tsx.
@@ -134,7 +134,19 @@ export function mountAppShell(root, cfg) {
     if (!s) return;
     if (s.title) { const t = h('div', 'nx-panel-title'); t.textContent = s.title; panel.append(t); }
     const listed = s.items.filter(it => !it.hidden);
-    if (listed.length) { const items = h('div', 'nx-section-items'); for (const it of listed) items.append(row(it, !dock)); panel.append(items); }
+    let run = null, name;                                 // rows in order; a run sharing a `group` sits under a caption that folds it
+    for (const it of listed) {
+      if (!run || name !== (it.group ?? '')) {
+        name = it.group ?? ''; run = h('div', 'nx-section-items'); panel.append(run);
+        if (name) {
+          const key = `nx-shell-${cfg.id}-fold-${s.id}-${name}`, shut = remembered(key, false), cap = h('button', 'nx-caption', { type: 'button', 'aria-expanded': String(!shut) }), t = h('span');
+          t.textContent = name; cap.append(t, icon(shut ? 'chevron-right' : 'chevron-down'));
+          cap.addEventListener('click', () => { remember(key, !shut); render(true); });
+          run.append(cap); if (shut) { run = h('div', '', { hidden: true }); }
+        }
+      }
+      run.append(row(it, !dock));
+    }
     const more = s.panel?.(close, !dock); if (more) panel.append(more);
   }
 
