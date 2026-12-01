@@ -29,10 +29,11 @@ const shell = mountAppShell(document.querySelector('#app'), { id: 'nexus-demo', 
     { id: 'avatar', title: 'Avatar', icon: 'character', items: [item('library', 'Avatar library', 'library'), item('outputs', 'Outputs', 'display'), item('assets', 'Assets', 'folder'),
       item('editors', 'Editors', 'tools'), item('perform', 'Perform', 'play'), item('voice', 'Voice', 'mic')] },
     { id: 'agent', title: 'Agent', icon: 'brain', items: [item('models', 'Models', 'brain'), item('memory', 'Memory', 'history'), item('agenttools', 'Tools', 'tools'), item('skills', 'Skills', 'sparkles')] },
-    { id: 'robot', title: 'Robot', icon: 'hardware', items: [item('robot', 'This robot', 'hardware'), item('system', 'System', 'gauge')] },
+    { id: 'robot', title: 'Robot', icon: 'hardware', divider: true, items: [item('robot', 'This robot', 'hardware'), item('system', 'System', 'gauge')] },
     { id: 'settings', title: 'Settings', icon: 'settings', bottom: true, items: [item('appearance', 'Appearance', 'sparkles'), item('display', 'Display settings', 'display'), item('settings', 'Settings', 'settings')] }],
   current: new URLSearchParams(location.search).get('at') ?? 'robot', onSelect: id => shell.setCurrent(id), defaultDocked: new URLSearchParams(location.search).get('dock') !== '0',
   header: { title: 'This robot', onNew: () => shell.setCurrent('chat'), newLabel: 'New chat', right: { open: false, onToggle: () => { right = !right; shell.setRight(right); } } },
-  profile: { name: 'Jaeger', detail: 'gemma-4-E4B-it-Q4_K_M', connection: 'connected' },
+  menus: [{ id: 'connection', label: 'Connection', icon: 'plug', dot: 'connected', content: () => Object.assign(document.createElement('div'), { className: 'nx-pop-head', textContent: 'Agent: ready · gemma-4-E4B-it-Q4_K_M' }) },
+    { id: 'avatar', label: 'Jaeger', icon: 'character', content: () => Object.assign(document.createElement('div'), { className: 'nx-pop-head', textContent: 'Jaeger, the robot’s avatar' }) }],
   status: { name: 'Jaeger Agent', connection: 'connected', message: 'ready · llama_cpp', company: 'Jenkins Robotics' } });
 </script></body></html>

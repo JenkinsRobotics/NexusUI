@@ -13,6 +13,10 @@ The frame, as Codex lays its window out:
 - **Panel.** A section's pages, and whatever else the section gives (`panel`, e.g. the saved chats). Docked, it has
   its own column beside the rail. Floating, it opens over the page when a section button is pointed at or pressed,
   and the page keeps the room. Under 760px it always floats.
+- **Dividers and foot menus.** A line runs down the rail's edge; `divider: true` on a section draws one above it;
+  `menus` are buttons at the rail's foot that open a small menu beside it (connection, the robot's avatar).
+- **Under the title bar.** With `nx-inset` on `<html>` (a macOS window whose page draws under its title bar) the
+  header sits beside the window's buttons and drags the window (`pywebview-drag-region`).
 - **Main area:** the app's own pages, one rounded surface.
 - **Status bar** across the bottom.
 
