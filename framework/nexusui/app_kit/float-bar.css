@@ -1,0 +1,7 @@
+.nk-float { position: absolute; left: 50%; bottom: 16px; z-index: 3; display: flex; gap: 4px; padding: 4px; transform: translateX(-50%); border-radius: 999px; background: color-mix(in srgb, var(--nx-float) 88%, transparent); border: 1px solid var(--aether-color-border-subtle); backdrop-filter: blur(10px); }
+.nk-float > button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--aether-color-text-dim); cursor: pointer; --nx-icon: 16px; }
+.nk-float > button:hover, .nk-float > button[aria-expanded=true] { background: var(--aether-color-bg-hover); color: var(--aether-color-text); }
+.nk-float > button[aria-pressed=true] { background: var(--aether-color-text); color: #111; }
+.nk-float-pop { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); display: grid; gap: 8px; min-width: 220px; padding: 10px; border-radius: 12px; background: var(--nx-float); border: 1px solid var(--aether-color-border-control); box-shadow: var(--nx-shadow-float); font: 12px var(--aether-font-family); color: var(--aether-color-text); }
+.nk-float-pop .nk-chips { flex-wrap: wrap; }
+.nk-float-pop .nk-chips button { padding: 3px 10px; font: inherit; color: inherit; cursor: pointer; }

@@ -1,0 +1,13 @@
+/* Plain form controls for kit pages: buttons, fields and selects in the shell's shapes. Scope: inside .nk-page.
+   The field rule is :where(), so any part of the kit that styles its own field wins without a fight. */
+.nk-page { height: 100%; min-width: 0; overflow-y: auto; font: 13px var(--aether-font-family); color: var(--aether-color-text); scrollbar-width: thin; scrollbar-color: var(--aether-color-border-control) transparent; }
+.nk-page :where(select, input:not([type=checkbox]):not([type=range]), textarea) { box-sizing: border-box; padding: 6px 10px; font: inherit; color: var(--aether-color-text); background: transparent;
+  border: 1px solid var(--aether-color-border-control); border-radius: var(--aether-radius-button); }
+.nk-page :is(select, input, textarea):focus-visible { outline: 2px solid var(--aether-color-border-focus); outline-offset: 1px; }
+.nk-button { height: 32px; padding: 0 14px; font: 13px var(--aether-font-family); color: var(--aether-color-text); background: transparent; border: 1px solid var(--aether-color-border-control); border-radius: var(--aether-radius-button); cursor: pointer; }
+.nk-button:hover:not(:disabled) { background: var(--aether-color-bg-hover); }
+.nk-button:disabled { opacity: .5; cursor: default; }
+.nk-button.primary { background: var(--aether-color-text); border-color: transparent; color: #111; font-weight: 500; }
+.nk-button.primary:hover:not(:disabled) { background: #fff; }
+.nk-dim { color: var(--aether-color-text-dim); }
+.nk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

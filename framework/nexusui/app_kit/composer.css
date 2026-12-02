@@ -1,0 +1,17 @@
+.nk-composer { box-sizing: border-box; width: 100%; max-width: 720px; margin-inline: auto; flex: none; padding: 14px 16px 10px; background: var(--aether-color-bg-control); border: 1px solid transparent; border-radius: 22px; font: 13px var(--aether-font-family); color: var(--aether-color-text); }
+.nk-composer:focus-within { border-color: var(--aether-color-border-control); }
+.nk-composer textarea { display: block; box-sizing: border-box; width: 100%; min-height: 58px; padding: 3px 2px; resize: none; border: 0; outline: 0; background: transparent; color: inherit; font: 15px/1.5 var(--aether-font-family); }
+.nk-composer-foot, .nk-composer-left, .nk-composer-right { display: flex; align-items: center; gap: 4px; }
+.nk-composer-foot { justify-content: space-between; margin-top: 10px; min-height: 36px; }
+.nk-composer button { font: inherit; color: inherit; cursor: pointer; }
+.nk-composer-icon { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; --nx-icon: 17px; }
+.nk-composer-icon:hover { background: var(--aether-color-bg-hover); }
+.nk-composer-icon[aria-pressed=true] { color: var(--aether-color-accent-icon, var(--aether-color-accent)); }
+.nk-composer-left > .nk-composer-icon:first-child { margin-left: -8px; }   /* its glyph sits under the start of the text */
+.nk-composer-text { height: 28px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--aether-color-text-dim); }
+.nk-composer-text:hover { background: var(--aether-color-bg-hover); }
+.nk-composer-text[data-strong] { color: #ff7a45; }
+.nk-composer-round { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; margin-left: 4px; border: 0; border-radius: 50%; background: var(--aether-color-text); color: #111 !important; --nx-icon: 18px; }
+.nk-composer-round:disabled { opacity: .4; cursor: default; }
+.nk-composer-round[aria-pressed=true] { background: var(--aether-color-accent); color: #fff !important; }
+.nk-composer-round[type=submit] .nx-icon { transform: rotate(-90deg); }

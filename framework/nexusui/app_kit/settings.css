@@ -1,0 +1,17 @@
+/* Settings: one column down the middle of the page, flat rows with a hairline under each. */
+.nk-settings { width: 100%; max-width: 730px; margin: 0 auto; padding: 52px 40px 60px; box-sizing: border-box; font: 13px var(--aether-font-family); color: var(--aether-color-text); }
+.nk-settings > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 8px; }
+.nk-settings > header h2 { margin: 0; font-size: 26px; font-weight: 400; letter-spacing: -.01em; }
+.nk-settings > header p { margin: 6px 0 0; font-size: 14px; color: var(--aether-color-text-dim); }
+.nk-settings-actions { display: flex; gap: 8px; flex: none; padding-top: 4px; }
+.nk-settings-section { margin-top: 30px; }
+.nk-settings-section > h3 { margin: 0; padding-bottom: 12px; font-size: 14px; font-weight: 500; border-bottom: 1px solid var(--aether-color-border); }
+.nk-setting { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 14px 0; border-bottom: 1px solid var(--aether-color-border-subtle); }
+.nk-setting > div:first-child { display: grid; gap: 2px; min-width: 0; }
+.nk-setting b { font-weight: 500; }
+.nk-setting small { font-size: 13px; line-height: 1.45; color: var(--aether-color-text-dim); }
+.nk-setting-control { display: flex; align-items: center; gap: 8px; flex: none; color: var(--aether-color-text-dim); }
+.nk-setting-control :is(select, input:not([type=checkbox]):not([type=range])) { width: 240px; max-width: 46vw; }
+.nk-setting-control input[type=number] { width: 110px; }
+@media (max-width: 760px) { .nk-settings { padding: 28px 18px 40px; } .nk-settings > header { flex-direction: column; }
+  .nk-setting { flex-direction: column; align-items: stretch; gap: 10px; } .nk-setting-control :is(select, input:not([type=checkbox]):not([type=range])) { width: 100%; max-width: none; } }

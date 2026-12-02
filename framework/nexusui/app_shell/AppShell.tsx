@@ -19,14 +19,14 @@ import './app-shell.css';
 
 export type Connection = 'connected' | 'offline' | 'local' | 'waiting';
 /** `hidden`: a page of the category that its panel does not list, because pressing the category itself opens it. */
-export type ShellItem = { id: string; label: string; icon: string | ReactNode; badge?: number | string; href?: string; disabled?: boolean; pressed?: boolean; hidden?: boolean; /** Rows with the same `group` sit under one caption that folds them away. */ group?: string; onSelect?: () => void };
+export type ShellItem = { id: string; label: string; icon: string | ReactNode; badge?: number | string; href?: string; disabled?: boolean; pressed?: boolean; hidden?: boolean; searchText?: string; /** Rows with the same `group` sit under one caption that folds them away. */ group?: string; onSelect?: () => void };
 /** A category: one button in the rail, and a panel of its own. `icon` is the button (its first item's icon when not
  *  given). `bottom` keeps it at the foot of the rail (settings). The panel lists `items`; `panel` adds the category's
  *  own content under them (a list of chats); it is handed `close`, to shut a floating panel, and whether it is floating. `controls` is the id of
  *  an element in that content the button opens, for assistive technology. */
 /** A button at the foot of the rail that opens a small menu beside it (connection, the robot's avatar). `dot` shows a state on the icon. */
 export type ShellMenu = { id: string; label: string; icon: string | ReactNode; dot?: Connection; content: (close: () => void) => ReactNode };
-export type ShellSection = { divider?: boolean;  id: string; title?: string; icon?: string | ReactNode; bottom?: boolean; items: ShellItem[];
+export type ShellSection = { searchable?: boolean; divider?: boolean;  id: string; title?: string; icon?: string | ReactNode; bottom?: boolean; items: ShellItem[];
   panel?: (close: () => void, floating: boolean) => ReactNode; controls?: string };
 export type Brand = { name: string; suffix?: string; mark?: string | ReactNode };
 export type Profile = { name: string; detail?: string; avatar?: string | ReactNode; connection?: Connection };
@@ -98,10 +98,12 @@ export function AppShell({ id, brand, sections, current, onSelect, tools, settin
   const home = sections.find(s => s.items.some(it => it.id === current))?.id ?? sections[0]?.id;
   const [active, setActive] = useState(home);            // the category whose panel is docked
   useEffect(() => { if (home) setActive(home); }, [home]);
+  const [searches, setSearches] = useState<Record<string, string>>({});
   const [peek, setPeek] = useState<string | null>(null);  // the category whose panel is floating
   const [menu, setMenu] = useState<string | null>(null); // the foot menu that is open
   const [folded, setFolded] = useState<Record<string, boolean>>({});   // captions folded this visit; before that, as remembered
   const leaving = useRef<number>();
+  const menuTrigger = useRef<HTMLButtonElement | null>(null);
   const stay = () => window.clearTimeout(leaving.current);
   const close = () => { stay(); setPeek(null); };
   const peekIn = (section: string) => { stay(); if (!docked && !menu) setPeek(section); };
@@ -113,7 +115,10 @@ export function AppShell({ id, brand, sections, current, onSelect, tools, settin
       if (!at.closest?.('.nx-fly, .nx-tray')) setPeek(null);
       if (!at.closest?.('.nx-pop, .nx-menus, .nx-head-btn')) setMenu(null);
     };
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(null); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') {
+      (menu ? menuTrigger.current : document.querySelector<HTMLButtonElement>('.nx-cat[aria-expanded="true"]'))?.focus();
+      setMenu(null); setPeek(null);
+    } };
     document.addEventListener('pointerdown', away); document.addEventListener('keydown', key);
     return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', key); };
   }, [peek, menu]);
@@ -129,18 +134,19 @@ export function AppShell({ id, brand, sections, current, onSelect, tools, settin
   const shown = docked ? active : peek;
   const cat = (s: ShellSection) => (<Fragment key={s.id}>
     {s.divider ? <span className="nx-sep" /> : null}
-    <button type="button" className="nx-cat" title={s.title ?? ''} aria-label={`${s.title ?? 'Navigation'} section`} aria-controls={s.controls}
+    <button type="button" className="nx-cat" title={wide && !narrow ? undefined : s.title ?? ''} aria-label={`${s.title ?? 'Navigation'} section`} aria-controls={s.controls}
       aria-expanded={shown === s.id} data-current={home === s.id ? '' : undefined}
       onMouseEnter={() => peekIn(s.id)} onMouseLeave={() => { if (!docked) peekOut(); }} onClick={() => press(s)}>
       <Icon name={s.icon ?? s.items[0]?.icon} /><span className="nx-label">{s.title}</span>
     </button></Fragment>);
   const single = (it: ShellItem) => (
-    <button key={it.id} type="button" className="nx-cat" title={it.label} aria-label={it.label} aria-current={it.id === current ? 'page' : undefined} disabled={it.disabled} onClick={() => go(it)}>
+    <button key={it.id} type="button" className="nx-cat" title={wide && !narrow ? undefined : it.label} aria-label={it.label} aria-current={it.id === current ? 'page' : undefined} disabled={it.disabled} onClick={() => go(it)}>
       <Icon name={it.icon} /><span className="nx-label">{it.label}</span>
     </button>);
   const panel = (s: ShellSection | undefined, floating: boolean) => s ? <>
     {s.title ? <div className="nx-panel-title">{s.title}</div> : null}
-    {grouped(s.items.filter(it => !it.hidden)).map(([group, items]) => {
+    {s.searchable ? <input className="nx-panel-search" type="search" aria-label="Search settings navigation" placeholder="Search settings" value={searches[s.id] || ""} onChange={e => setSearches({...searches, [s.id]:e.target.value})} /> : null}
+    {grouped(s.items.filter(it => !it.hidden && (!s.searchable || `${it.label} ${it.group ?? ""} ${it.searchText ?? ""}`.toLowerCase().includes((searches[s.id] || "").toLowerCase())))).map(([group, items]) => {
       const key = `nx-shell-${id}-fold-${s.id}-${group}`, shut = group ? folded[key] ?? remembered(key, false) : false;
       return <div key={group || items[0].id} className="nx-section-items">
         {group ? <button type="button" className="nx-caption" aria-expanded={!shut} onClick={() => { setFolded({ ...folded, [key]: !shut }); remember(key, !shut); }}>
@@ -163,8 +169,8 @@ export function AppShell({ id, brand, sections, current, onSelect, tools, settin
         <span className="nx-tray-space" />
         <nav className="nx-cats nx-cats-lower" aria-label="More sections">{lower.map(single)}{sections.filter(s => s.bottom).map(cat)}</nav>
         {menus?.length ? <div className="nx-menus">{menus.map(m =>
-          <button key={m.id} type="button" className="nx-cat" title={m.label} aria-label={m.label} aria-haspopup="dialog" aria-expanded={menu === m.id}
-            onClick={() => { close(); setMenu(menu === m.id ? null : m.id); }}>
+          <button key={m.id} type="button" className="nx-cat" title={wide && !narrow ? undefined : m.label} aria-label={m.label} aria-haspopup="dialog" aria-expanded={menu === m.id}
+            onClick={e => { menuTrigger.current = e.currentTarget; close(); setMenu(menu === m.id ? null : m.id); }}>
             <span className="nx-menu-icon"><Icon name={m.icon} />{m.dot ? <i className="nx-dot" data-connection={m.dot} /> : null}</span><span className="nx-label">{m.label}</span>
           </button>)}</div> : null}
         {profile ? <div className="nx-profile" title={`${profile.name}${profile.detail ? ` · ${profile.detail}` : ''}`}>
@@ -175,7 +181,7 @@ export function AppShell({ id, brand, sections, current, onSelect, tools, settin
       {header ? <header className="nx-header pywebview-drag-region">
         <span className="nx-head-title">{header.title}</span>
         {header.onNew || header.newMenu ? <button type="button" className="nx-head-btn" title={header.newLabel ?? 'New'} aria-label={header.newLabel ?? 'New'} aria-expanded={header.newMenu ? menu === NEW : undefined}
-          onClick={header.newMenu ? () => setMenu(menu === NEW ? null : NEW) : header.onNew}><Icon name="plus" /></button> : null}
+          onClick={header.newMenu ? e => { menuTrigger.current = e.currentTarget; setMenu(menu === NEW ? null : NEW); } : header.onNew}><Icon name="plus" /></button> : null}
         <span className="nx-head-group">
         <button type="button" className="nx-head-btn" title={dockWanted ? 'Let the panel float' : 'Dock the panel'} aria-label={dockWanted ? 'Let the panel float' : 'Dock the panel'} aria-pressed={dockWanted} onClick={dock}><Icon name="sidebar-left" /></button>
         {header.bottom ? <button type="button" className="nx-head-btn" title={header.bottom.label ?? 'Show or hide the bottom panel'} aria-label={header.bottom.label ?? 'Show or hide the bottom panel'}

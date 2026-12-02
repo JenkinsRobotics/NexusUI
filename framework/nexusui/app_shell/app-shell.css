@@ -162,3 +162,4 @@
 /* Under a title bar the rail's divider starts below the window's buttons, not behind them. */
 .nx-inset .nx-tray { position: relative; border-right-color: transparent; }
 .nx-inset .nx-tray::after { content: ""; position: absolute; top: 38px; bottom: 0; right: -1px; width: 1px; background: var(--aether-color-border-subtle, var(--aether-color-border)); }
+.nx-panel-search{margin:4px 12px 12px;width:calc(100% - 24px);min-width:0;padding:8px 10px;border-radius:8px;background:var(--aether-color-bg-control);border:1px solid var(--aether-color-border-control);color:var(--aether-color-text)}

@@ -24,6 +24,9 @@ The frame, as Codex lays its window out:
 
 It changes only the container and the navigation bar. What a page shows stays the app's.
 
+The parts for the pages themselves (tabs, panes, collection views, settings pages, the message box) are the app kit
+in `../app_kit`, with a demo that shows the shell and every part together.
+
 ## Use it
 
 Copy this folder into the app's source and own the copy (Jaeger rule: copy Aether's look, never import it). It needs

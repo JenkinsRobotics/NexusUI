@@ -1,0 +1,17 @@
+/* Editor tabs. The strip is the panel shade; the open tab is the page's colour and joins it. */
+.nk-tabs { display: flex; align-items: stretch; flex: none; min-width: 0; min-height: 34px; overflow-x: auto; scrollbar-width: none; background: var(--aether-color-bg-app); border-bottom: 1px solid var(--aether-color-border-subtle); }
+.nk-tab { display: flex; align-items: center; min-width: 96px; max-width: 220px; margin-bottom: -1px; border: 1px solid transparent; border-top: 0; border-radius: 6px 6px 0 0; color: var(--aether-color-text-dim); }
+.nk-tab:hover { background: var(--aether-color-bg-hover); }
+.nk-tab[data-current] { background: var(--nx-surface); border-color: var(--aether-color-border-subtle); border-bottom-color: var(--nx-surface); color: var(--aether-color-text); }
+.nk-tabs button { border: 0; background: transparent; color: inherit; font: 400 13px var(--aether-font-family); cursor: pointer; }
+.nk-tabs button:disabled { cursor: default; }
+.nk-tab > [role=tab] { flex: 1; min-width: 0; height: 33px; padding: 0 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.nk-tab[data-current] > [role=tab] { font-weight: 500; }
+.nk-tab > [role=tab]:not(:last-child) { padding-right: 6px; }
+.nk-tab-close, .nk-tab-new { display: grid; place-items: center; flex: none; width: 22px; height: 22px; padding: 0; border-radius: 6px; --nx-icon: 12px; }
+.nk-tab-close { margin-right: 4px; opacity: 0; }
+.nk-tab:hover .nk-tab-close, .nk-tab[data-current] .nk-tab-close, .nk-tab-close:focus-visible { opacity: 1; }
+.nk-tab-new { align-self: center; width: 28px; height: 28px; margin: 0 6px; color: var(--aether-color-text-dim); --nx-icon: 15px; }
+.nk-tab-new:disabled { opacity: .4; }
+:is(.nk-tab-close, .nk-tab-new):hover:not(:disabled) { background: var(--aether-color-bg-selected); color: var(--aether-color-text); }
+.nk-tabs button:focus-visible { outline: 2px solid var(--aether-color-border-focus); outline-offset: -2px; }

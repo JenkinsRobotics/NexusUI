@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
@@ -10,9 +14,21 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "noEmit": true,
-    "types": ["vite/client"],
+    "types": [
+      "vite/client"
+    ],
     "baseUrl": ".",
-    "paths": { "@station/*": ["framework/ui/src/*"] }
+    "paths": {
+      "@station/*": [
+        "framework/ui/src/*"
+      ]
+    }
   },
-  "include": ["framework/ui/src", "framework/nexusui/widgets/**/*.tsx", "apps/*/widgets/**/*.tsx"]
+  "include": [
+    "framework/ui/src",
+    "framework/nexusui/widgets/**/*.tsx",
+    "apps/*/widgets/**/*.tsx",
+    "framework/nexusui/app_kit",
+    "framework/nexusui/app_shell/AppShell.tsx"
+  ]
 }
