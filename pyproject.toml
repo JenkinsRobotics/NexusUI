@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nexusui"
-version = "1.0.0"
+version = "1.1.0"
 description = "A visual way to monitor and control hardware and IoT I/O from Python: live control panels in their own window or any browser."
 readme = "README.md"
 authors = [{ name = "Jenkins Robotics", email = "info@jenkinsrobotics.com" }]
@@ -35,7 +35,9 @@ where = ["framework"]
 include = ["nexusui*"]
 
 [tool.setuptools.package-data]
-nexusui = ["ui_dist/*", "ui_dist/**/*", "widgets/*/ui.tsx"]
+nexusui = ["ui_dist/*", "ui_dist/**/*", "widgets/*/ui.tsx",
+    # the desktop app shell and app kit (copied into apps), their demo, and how an app gets its own window
+    "app_shell/*", "app_kit/*", "app_kit/demo/*", "app_kit/demo/**/*", "app_kit/demo_dist/*", "app_kit/demo_dist/**/*", "app_window/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
