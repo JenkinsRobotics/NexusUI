@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { FeatureCards } from '../../FeatureCards';
 import { SettingRow, SettingsPage, SettingsSection } from '../../Settings';
 import { Switch } from '../../Switch';
-import { FEATURES } from '../data';
+import { Pill } from '../../Stats';
+import { FEATURES, MODELS, SHORTCUTS } from '../data';
 
 export function GeneralSettings() {
   const [motion, setMotion] = useState(false), [enter, setEnter] = useState(true), [notify, setNotify] = useState(true), [name, setName] = useState('Jaeger');
@@ -45,6 +46,30 @@ export function AboutSettings() {
         <SettingRow label="Connected to">Nothing: sample data only</SettingRow>
       </SettingsSection>
       <FeatureCards title="What is in the kit" hint="Each card is a part this demo uses." features={FEATURES} />
+    </SettingsPage>
+  );
+}
+
+export function ModelSettings() {
+  const [chosen, setChosen] = useState('m1'), [temperature, setTemperature] = useState(0.7);
+  return (
+    <SettingsPage title="Models" hint="Which model answers, and how.">
+      <SettingsSection title="Available models">
+        {MODELS.map(m => <SettingRow key={m.id} label={m.name} hint={`${m.context} context · ${m.size}`}><Pill tone={m.where === 'Local' ? 'ok' : 'busy'}>{m.where}</Pill>
+          <button type="button" className="nk-button" disabled={chosen === m.id} onClick={() => setChosen(m.id)}>{chosen === m.id ? 'In use' : 'Use'}</button></SettingRow>)}
+      </SettingsSection>
+      <SettingsSection title="Behaviour">
+        <SettingRow label="Sampling temperature" hint="Higher is more varied."><label className="nk-slider"><input type="range" aria-label="Sampling temperature" min="0" max="1.5" step="0.05" value={temperature} onChange={e => setTemperature(+e.target.value)} /><output>{temperature.toFixed(2)}</output></label></SettingRow>
+        <SettingRow label="Reply tokens"><input type="number" aria-label="Reply tokens" defaultValue={1024} /></SettingRow>
+      </SettingsSection>
+    </SettingsPage>
+  );
+}
+
+export function ShortcutSettings() {
+  return (
+    <SettingsPage title="Keyboard" hint="Shortcuts in this app’s windows.">
+      <SettingsSection>{SHORTCUTS.map(([what, keys]) => <SettingRow key={what} label={what}><kbd className="demo-kbd">{keys}</kbd></SettingRow>)}</SettingsSection>
     </SettingsPage>
   );
 }

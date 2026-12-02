@@ -67,7 +67,7 @@ With `--browser`, open the same address on another device (`http://<this-compute
 | `apps/hello_station` | The smallest useful station (what `nexusui new` creates), with one custom widget. |
 | `apps/toolkit_comparison` | One panel written five ways (NexusUI, Tkinter, PyQt6, all-Rust, and a Rust engine under this React UI), with a script that measures them. |
 | `apps/sync_benchmark` | Measures station-to-station latency. |
-| `framework/nexusui/app_kit/demo` | The desktop app shell and app kit (tabs, panes, collection views, settings pages, message box) in one app laid out as Jaeger Agent is, on sample data. `npm run kit`. |
+| `framework/nexusui/app_kit/demo` | The desktop app shell and app kit (tabs, panes, collection views, settings pages, message box) in one app laid out as Jaeger Agent is, on sample data. `npm run kit`, or `python -m nexusui.app_window` for the same demo as a desktop app in its own window. |
 
 ### Robot Fleet
 

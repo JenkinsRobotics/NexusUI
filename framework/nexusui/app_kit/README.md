@@ -16,14 +16,21 @@ python3 -m http.server -d framework/nexusui/app_kit/demo_dist  # the committed b
 npm run kit:build                                              # rebuild demo_dist after a change
 ```
 
-The demo's pages, and what each one shows:
+As a desktop app, in its own window (see `../app_window`): `python -m nexusui.app_window`.
+
+The demo's pages, and what each one shows. The pages are for looking at the parts: their buttons change what is on
+screen, and nothing is saved or sent.
 
 | Page | Parts |
 |---|---|
-| Chat | `Tabs` over `Panes`; `Composer`; a stage with a `FloatBar`; the shell's section panel (saved chats), + menu, right toggle and bottom tray |
-| Avatar › Avatar library | `Collection` with pictures: gallery by default, sortable list, kind chips, filter, `BarMenu` for Sort and View, `DetailsPanel` |
-| Robot › Outputs | `Collection` of things that switch: a `Switch` in each row and card, create and remove |
-| Settings › General, Voice | `SettingsPage`, `SettingsSection`, `SettingRow` with a switch, a select, a field; the shell's searchable, grouped panel |
+| Chat | `Tabs` over `Panes`; `Messages` with actions, folded steps and a table in an answer; `Composer`; the avatar on a `Viewport3D` with a `FloatBar`; workspace and activity panes; `GroupedList` of saved chats in the section panel; the shell's + menu, right toggle and bottom tray |
+| Agent space › Tasks | `StatTiles`, then a `Collection` table with `Pill` and `Progress` cells, status chips, sorting and details |
+| Agent space › Workspace | A table of files with the chosen file's text in the `DetailsPanel` |
+| Avatar › Avatar library | `Collection` with pictures: gallery by default, sortable list, kind chips, filter, `BarMenu` for Sort and View |
+| Avatar › Pack demo | `Viewport3D` beside a panel with `PanelTabs`: feelings, sliders, a switch, an assets table, looks with pills |
+| Robot › This robot | A dashboard: `StatTiles` with meters that move, and a plain table |
+| Robot › Outputs | `Collection` of things that switch: a `Switch` in each row and card, create and remove; a display's switch opens an extra window |
+| Settings › General, Keyboard, Models, Voice | `SettingsPage`, `SettingsSection`, `SettingRow` with a switch, a select, a field, a slider, buttons; the shell's searchable, grouped panel |
 | Settings › About | `SettingRow` with values, and `FeatureCards` |
 
 ## The parts
@@ -43,9 +50,15 @@ One part a file, with its stylesheet beside it. A part imports its own CSS.
 | `Switch` | `Switch.tsx` | An on/off switch (the shell's `.nx-switch`). |
 | `Composer`, `ComposerIcon` | `Composer.tsx`, `composer.css` | The message box: text on top, a line of controls, a round action button that is Send when there is text. |
 | `FloatBar`, `FloatButton`, `FloatPop` | `FloatBar.tsx`, `float-bar.css` | A pill of icon buttons floating over the foot of a view, and the small panel a button opens. |
+| `Messages`, `Message`, `MessageSteps` | `Messages.tsx`, `messages.css` | A conversation: the person's words as bubbles on the right, answers as text on the left, a quiet row of actions under each. Scrolls at its container's edge. |
+| `GroupedList` | `GroupedList.tsx`, `grouped-list.css` | A list in named groups for a side panel (saved chats: Pinned, Recent), with a remove button on hover. |
+| `Viewport3D` | `Viewport3D.tsx`, `boxes3d.ts`, `viewport.css` | A 3D viewport: drag or arrow keys to orbit, scroll to zoom. Draws flat-shaded boxes (`boxes3d.ts`, no WebGL); a real model viewer replaces the drawing and keeps the viewport. |
+| `PanelTabs` | `PanelTabs.tsx`, `panel-tabs.css` | Small tabs inside a panel. |
+| `StatTiles`, `Pill`, `Progress` | `Stats.tsx`, `stats.css` | Readings as tiles with a meter, a status word as a pill, a thin progress bar for a table cell. |
+| `nativeWindows` | `nativeWindows.ts` | Extra windows from a page: native in the desktop app (`../app_window`), browser windows otherwise. |
 | `FeatureCards` | `FeatureCards.tsx`, `feature-cards.css` | A row of cards that scrolls sideways: words left, a tinted picture right. |
 | `useStored` | `stored.ts` | A view preference kept on the device (which view, whether Details is open). |
-| controls | `controls.css` | `.nk-page` (a scrolling page with plain fields), `.nk-button`, `.nk-dim`, `.nk-sr`. |
+| controls | `controls.css` | `.nk-page` (a scrolling page with plain fields), `.nk-button`, `.nk-slider`, `.nk-section-title`, `.nk-dim`, `.nk-sr`. |
 
 ## Use it
 
@@ -62,5 +75,5 @@ Rules the parts follow, to keep when adding one:
 - One responsibility a file. A new part gets its own file, its stylesheet, a row in the table above and a place in
   the demo.
 
-Not here yet: the chat's history list with pin, group and rename, and the pack demo stage, which are still
-Jaeger Agent's own.
+Not here yet: pinning, grouping and renaming in the saved-chats list, and the stream views of a real avatar, which
+are still Jaeger Agent's own. `Viewport3D` draws boxes only.

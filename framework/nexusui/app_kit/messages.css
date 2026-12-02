@@ -1,0 +1,16 @@
+.nk-messages { flex: 1; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 22px; padding: 18px max(24px, calc((100% - 712px) / 2)); scrollbar-width: thin; scrollbar-color: var(--aether-color-border-control) transparent; font: 15px/1.5 var(--aether-font-family); color: var(--aether-color-text); }
+.nk-messages-empty { display: grid; place-items: center; min-height: 40vh; text-align: center; color: var(--aether-color-text-dim); }
+.nk-message { display: grid; gap: 8px; min-width: 0; }
+.nk-message.mine { justify-items: end; }
+.nk-message.mine .nk-message-body { max-width: 80%; padding: 10px 18px; border-radius: 20px; background: var(--aether-color-bg-control); }
+.nk-message-body > :first-child { margin-top: 0; } .nk-message-body > :last-child { margin-bottom: 0; }
+.nk-message-body table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.nk-message-body :is(th, td) { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--aether-color-border-subtle); }
+.nk-message-body th { font-weight: 500; color: var(--aether-color-text-dim); }
+.nk-message-body code { padding: 1px 5px; border-radius: 5px; background: var(--aether-color-bg-control); font-size: 13px; }
+.nk-message-actions { display: flex; align-items: center; gap: 4px; }
+.nk-message-actions button { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border: 0; border-radius: 6px; background: transparent; color: var(--aether-color-text-dim); font: 12px var(--aether-font-family); cursor: pointer; --nx-icon: 13px; }
+.nk-message-actions button:hover { background: var(--aether-color-bg-hover); color: var(--aether-color-text); }
+.nk-message-actions small { margin-left: 6px; font-size: 12px; color: var(--aether-color-text-dim); }
+.nk-message-steps { font-size: 13px; color: var(--aether-color-text-dim); }
+.nk-message-steps summary { cursor: pointer; } .nk-message-steps ol { margin: 6px 0 0; padding-left: 22px; }

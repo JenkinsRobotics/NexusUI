@@ -11,3 +11,7 @@
 .nk-button.primary:hover:not(:disabled) { background: #fff; }
 .nk-dim { color: var(--aether-color-text-dim); }
 .nk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nk-slider { display: flex; align-items: center; gap: 10px; }
+.nk-slider input[type=range] { flex: 1; min-width: 0; accent-color: var(--aether-color-accent); }
+.nk-slider output { width: 38px; text-align: right; color: var(--aether-color-text-dim); font-variant-numeric: tabular-nums; }
+.nk-section-title { margin: 0 0 8px; font-size: 12px; font-weight: 500; color: var(--aether-color-text-dim); }

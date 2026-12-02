@@ -1,0 +1,11 @@
+.nk-grouped { display: grid; gap: 10px; padding: 0 8px; font: 13px var(--aether-font-family); }
+.nk-grouped h4 { margin: 0; padding: 4px 10px; font-size: 12px; font-weight: 400; color: var(--aether-color-text-dim); }
+.nk-grouped-row { display: flex; align-items: center; border-radius: 8px; }
+.nk-grouped-row:hover, .nk-grouped-row[data-current] { background: var(--aether-color-bg-hover); }
+.nk-grouped-row[data-current] { background: var(--aether-color-bg-selected); }
+.nk-grouped button { border: 0; background: transparent; color: var(--aether-color-text); font: inherit; cursor: pointer; }
+.nk-grouped-row > button:first-child { flex: 1; display: flex; justify-content: space-between; gap: 8px; min-width: 0; padding: 7px 10px; text-align: left; }
+.nk-grouped-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nk-grouped small { flex: none; color: var(--aether-color-text-dim); font-size: 11px; }
+.nk-grouped-more { display: grid; place-items: center; width: 22px; height: 22px; margin-right: 4px; padding: 0; border-radius: 6px; opacity: 0; --nx-icon: 11px; }
+.nk-grouped-row:hover .nk-grouped-more, .nk-grouped-more:focus-visible { opacity: 1; } .nk-grouped-more:hover { background: var(--aether-color-bg-control); }
